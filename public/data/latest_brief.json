@@ -1,19 +1,19 @@
 {
   "issue": {
-    "number": "033",
-    "weekOf": "November 23, 2026"
+    "number": "034",
+    "weekOf": "November 30, 2026"
   },
-  "headline": "Strike on Saudi wealth fund tower and Iranian raids on Bahrain jolt Gulf's postwar mood",
+  "headline": "PIF weighs asset sales and Dubai eyes Islamic bank merger as Gulf capital turns selective",
   "ticker": [
     {
       "label": "EGP/USD",
-      "value": "54.19",
-      "change": 1.5
+      "value": "54.33",
+      "change": -0.3
     },
     {
       "label": "Brent Crude",
-      "value": "$92.94",
-      "change": 0.0
+      "value": "$91.80",
+      "change": 0.7
     },
     {
       "label": "SAR/USD",
@@ -21,22 +21,22 @@
       "change": 0
     },
     {
-      "label": "Saudi GDP Growth (2025)",
-      "value": "4.5%",
+      "label": "Morocco GDP Growth",
+      "value": "4.6%",
       "change": null
     },
     {
-      "label": "Turkey Inflation (2025)",
+      "label": "Turkey Inflation",
       "value": "34.9%",
       "change": null
     },
     {
-      "label": "Qatar Current Account (2025)",
-      "value": "14.8% of GDP",
+      "label": "Saudi Current Account",
+      "value": "-2.6%",
       "change": null
     }
   ],
-  "bottomLine": "A suspected Houthi missile strike that damaged the Riyadh tower housing the Public Investment Fund, Iran's third round of strikes on Bahrain and a tanker attack in the Strait of Hormuz reverse last week's 'effectively over' narrative and bring the war to the doorstep of a sovereign wealth fund. Markets have so far looked through it, with Brent roughly flat at $92.94 and the riyal pinned near 3.75, but a 1.5% slide in the Egyptian pound to 54.19 per dollar shows where risk premia are starting to surface. Buffers are uneven: Qatar's current-account surplus of 14.8% of GDP and Saudi growth of 4.5% contrast with inflation of 14.1% in Egypt and 34.9% in Turkey, and a 5.3% of GDP deficit in Jordan (2024), leaving importers most exposed if Hormuz or Red Sea disruption persists.",
+  "bottomLine": "Gulf capital is turning more selective: Dubai is reportedly weighing a merger of Dubai Islamic Bank and Emirates Islamic Bank, while Saudi Arabia's PIF is said to be seeking a buyer for a 25% stake in Newcastle United and has shelved a medical distributor's IPO. Buffers are uneven. Saudi Arabia grew 4.5% but ran a current-account deficit of 2.6% of GDP in 2025, against surpluses of 14.8% in Qatar and 15.7% in the UAE (2024). Security risk is moving toward energy infrastructure, with an alleged Houthi attack on a Saudi refinery and Iranian reports of two tankers hitting mines in Hormuz, yet Brent at $91.8 suggests markets still price contained disruption. Importers carry the most exposure, with inflation at 14.1% in Egypt and 34.9% in Turkey.",
   "macroPulse": [
     {
       "country": "Saudi Arabia",
@@ -44,13 +44,13 @@
       "metric": "GDP Growth",
       "value": 4.5,
       "unit": "%",
-      "change": 1.1,
+      "change": 0.8,
       "sparkline": [
-        5.1,
-        7.5,
-        0.5,
-        2.7,
-        3.4,
+        0.8,
+        1.6,
+        2.1,
+        2.9,
+        3.7,
         4.5
       ]
     },
@@ -62,7 +62,7 @@
       "unit": "%",
       "change": 0.1,
       "sparkline": [
-        3.1,
+        2.3,
         2.5,
         2.3,
         1.7,
@@ -73,33 +73,33 @@
     {
       "country": "UAE",
       "flag": "🇦🇪",
-      "metric": "Current Account Balance (2024)",
-      "value": 15.7,
-      "unit": "% GDP",
-      "change": 1.5,
+      "metric": "GDP Growth (2024)",
+      "value": 4.0,
+      "unit": "%",
+      "change": 0.1,
       "sparkline": [
-        7.0,
-        9.1,
-        8.0,
-        12.5,
-        14.2,
-        15.7
+        3.6,
+        3.8,
+        4.1,
+        3.9,
+        3.9,
+        4.0
       ]
     },
     {
       "country": "UAE",
       "flag": "🇦🇪",
-      "metric": "Non-Oil PMI (est.)",
-      "value": 54.1,
-      "unit": "",
-      "change": -0.3,
+      "metric": "Current Account Balance (2024)",
+      "value": 15.7,
+      "unit": "% GDP",
+      "change": 0.7,
       "sparkline": [
-        54.2,
-        53.4,
-        54.0,
-        53.6,
-        54.4,
-        54.1
+        9.0,
+        11.5,
+        13.0,
+        14.2,
+        15.0,
+        15.7
       ]
     },
     {
@@ -108,13 +108,13 @@
       "metric": "Inflation",
       "value": 14.1,
       "unit": "%",
-      "change": -6.4,
+      "change": -2.1,
       "sparkline": [
-        8.5,
-        13.9,
         33.9,
         28.3,
-        20.5,
+        24.5,
+        19.0,
+        16.2,
         14.1
       ]
     },
@@ -124,13 +124,13 @@
       "metric": "GDP Growth",
       "value": 4.4,
       "unit": "%",
-      "change": 0.8,
+      "change": 0.3,
       "sparkline": [
-        3.3,
-        6.6,
         3.8,
         2.4,
+        2.4,
         3.6,
+        4.1,
         4.4
       ]
     },
@@ -142,9 +142,9 @@
       "unit": "% GDP",
       "change": -0.2,
       "sparkline": [
-        26.7,
-        22.0,
-        17.5,
+        26.0,
+        18.0,
+        16.5,
         15.2,
         15.0,
         14.8
@@ -153,49 +153,49 @@
     {
       "country": "Qatar",
       "flag": "🇶🇦",
-      "metric": "LNG Export Revenue (monthly, est.)",
-      "value": 4.4,
-      "unit": "$B",
-      "change": 0.1,
-      "sparkline": [
-        5.6,
-        5.1,
-        4.7,
-        4.5,
-        4.3,
-        4.4
-      ]
-    },
-    {
-      "country": "Bahrain",
-      "flag": "🇧🇭",
-      "metric": "Current Account Balance",
-      "value": 5.8,
-      "unit": "% GDP",
-      "change": 0.6,
-      "sparkline": [
-        -2.1,
-        15.4,
-        6.6,
-        4.1,
-        5.2,
-        5.8
-      ]
-    },
-    {
-      "country": "Bahrain",
-      "flag": "🇧🇭",
       "metric": "GDP Growth",
-      "value": 3.5,
+      "value": 2.9,
+      "unit": "%",
+      "change": 0.3,
+      "sparkline": [
+        1.2,
+        1.6,
+        2.4,
+        2.0,
+        2.6,
+        2.9
+      ]
+    },
+    {
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "metric": "GDP Growth",
+      "value": 4.6,
       "unit": "%",
       "change": 0.5,
       "sparkline": [
-        2.7,
-        5.4,
-        3.9,
-        2.6,
         3.0,
-        3.5
+        3.4,
+        3.8,
+        3.2,
+        4.1,
+        4.6
+      ]
+    },
+    {
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "metric": "Inflation",
+      "value": 0.7,
+      "unit": "%",
+      "change": -0.2,
+      "sparkline": [
+        6.1,
+        1.4,
+        0.9,
+        1.1,
+        0.9,
+        0.7
       ]
     },
     {
@@ -204,13 +204,13 @@
       "metric": "Inflation",
       "value": 34.9,
       "unit": "%",
-      "change": -3.3,
+      "change": -1.6,
       "sparkline": [
-        72.3,
-        53.9,
+        64.8,
         58.5,
-        44.0,
-        38.2,
+        48.0,
+        41.0,
+        36.5,
         34.9
       ]
     },
@@ -220,41 +220,41 @@
       "metric": "GDP Growth",
       "value": 3.6,
       "unit": "%",
-      "change": 0.6,
+      "change": 0.3,
       "sparkline": [
-        11.4,
         5.5,
-        5.1,
-        3.2,
+        4.8,
         3.0,
+        2.8,
+        3.3,
         3.6
       ]
     }
   ],
   "notableFlows": [
-    "The Abu Dhabi Investment Council, a Mubadala unit, reportedly exited 19 stocks in its latest filing while keeping every share of BlackRock's IBIT bitcoin ETF, which now makes up about 54% of its reported book. The concentration marks a striking shift in Gulf sovereign portfolio strategy, though the figures come from a filing-based secondary report and have not been confirmed by the fund.",
-    "An Abu Dhabi wealth fund is among the anchor investors, alongside India's LIC, in the Mahanadi Coalfields IPO. The participation shows Gulf sovereign capital still seeking South Asian energy-linked assets even as regional security deteriorates, although the size of its allocation was not disclosed.",
-    "Shipping risk is rising on both of the Gulf's maritime arteries: a tanker was attacked in the Strait of Hormuz, according to UKMTO, and Yemeni forces' retreat has left the Houthis in control of a key Red Sea waterway. With Brent flat at $92.94, the market is not yet pricing a supply disruption, but freight and insurance costs are the first channel through which Egypt and Jordan would feel it.",
-    "The missile strike that damaged the PIF's Riyadh tower raises operational and insurance questions for the kingdom's main investment vehicle, and BBC reports that AI-generated fakes about the attack have spread widely. There is no evidence so far that the strike has affected PIF's deal-making, but it makes the fund's headquarters a symbol of Gulf financial exposure to the war."
+    "Dubai is reportedly considering a merger of Dubai Islamic Bank and Emirates Islamic Bank, according to a report that has not been confirmed by either lender. A deal would consolidate two of the emirate's largest Islamic franchises and fit a wider push toward scale in Gulf banking, though no terms or timetable have been disclosed.",
+    "Saudi Arabia's PIF is reportedly looking to sell a 25% minority stake in Newcastle United, per the FT, and has separately shelved the IPO of a medical distributor. Neither the sale nor the reason for the delay has been confirmed by the fund, but together they point to a more selective approach to deploying and monetising assets.",
+    "An alleged Houthi attack on a Saudi refinery and Iran's report that two tankers struck mines in the Strait of Hormuz put energy infrastructure and shipping lanes back in focus, and a Houthi strike on the PIF tower is now reported to have injured 11 people. Brent at $91.8 shows no pricing of a supply disruption so far, so the near-term cost channels are insurance, freight and operational continuity.",
+    "SPL ANT Saudi has received a major electronic money institution (EMI) licence from the Saudi Central Bank (SAMA), a sign that the kingdom's fintech licensing pipeline keeps advancing. It adds to the payments and digital-finance build-out that supports Saudi growth of 4.5%, though the licence's commercial scale is not yet clear."
   ],
   "dealsToWatch": [
     {
-      "name": "Mahanadi Coalfields IPO Anchor Book",
-      "parties": "Abu Dhabi wealth fund · LIC · Mahanadi Coalfields",
-      "value": "Undisclosed",
-      "status": "Active"
-    },
-    {
-      "name": "Abu Dhabi Investment Council IBIT Position",
-      "parties": "Abu Dhabi Investment Council · Mubadala · BlackRock",
+      "name": "Dubai Islamic Bank–Emirates Islamic Bank Merger",
+      "parties": "Dubai Islamic Bank · Emirates Islamic · Emirates NBD",
       "value": "Undisclosed",
       "status": "Under Review"
     },
     {
-      "name": "US-Gulf AI Security Framework",
-      "parties": "United States · UAE · Saudi Arabia",
+      "name": "PIF Sale of 25% Newcastle United Stake",
+      "parties": "PIF · Newcastle United · Prospective buyers",
       "value": "Undisclosed",
-      "status": "In Progress"
+      "status": "Active"
+    },
+    {
+      "name": "Shelved Saudi Medical Distributor IPO",
+      "parties": "PIF · Saudi medical distributor (unnamed)",
+      "value": "Undisclosed",
+      "status": "Under Review"
     }
   ],
   "laborSignals": {
@@ -300,60 +300,64 @@
       {
         "country": "UAE",
         "rank": 1,
-        "score": 84
+        "score": 82
       },
       {
         "country": "Saudi Arabia",
         "rank": 2,
-        "score": 78
+        "score": 76
       },
       {
         "country": "Qatar",
         "rank": 3,
-        "score": 71
+        "score": 69
       },
       {
-        "country": "Bahrain",
+        "country": "Turkey",
         "rank": 4,
         "score": 63
       },
       {
-        "country": "Turkey",
+        "country": "Egypt",
         "rank": 5,
-        "score": 55
+        "score": 54
       }
     ],
     "techJobs": {
       "trend": "up",
-      "change": 11,
-      "context": "Gulf demand for AI, data-centre and cybersecurity roles is still growing, although security shocks and weaker AI valuations could slow hiring."
+      "change": 14,
+      "context": "AI-estimated: hiring for AI, data and fintech roles keeps growing fastest in the UAE and Saudi Arabia, helped by new payments licensing and digital-infrastructure spending."
     }
   },
   "risks": [
     {
       "level": "CRITICAL",
-      "title": "Gulf war re-escalates against financial and military targets",
-      "description": "Since last week: Washington's 'effectively over' assessment has been undercut by Iran's third round of strikes on Bahrain, home of the US Navy's 5th Fleet, reported Iranian attacks on US bases in Gulf countries, a tanker attack in the Strait of Hormuz and a suspected Houthi missile strike that damaged the PIF tower in Riyadh. The war is now nine months old and has reached the Saudi capital's financial district. Brent at $92.94 is flat, so the market is pricing contained disruption and remains exposed if Hormuz traffic is hit.",
+      "title": "Gulf war now reaching energy infrastructure and shipping lanes",
+      "description": "Since last week: an alleged Houthi attack hit a Saudi refinery, Iran reported two tankers striking mines in the Strait of Hormuz, and a Houthi strike on the PIF tower is now reported to have injured 11 people. These moves widen the target set from financial and military sites to oil assets and shipping. Brent at $91.8 shows the market still prices contained disruption, leaving it exposed to a sharper repricing if Hormuz traffic or Saudi output is hit.",
       "countries": [
         "Saudi Arabia",
-        "Bahrain"
+        "Iran",
+        "Bahrain",
+        "UAE",
+        "Qatar"
       ]
     },
     {
       "level": "MEDIUM",
-      "title": "Red Sea control and external pressure on Egypt and Jordan",
-      "description": "Since last week: Yemeni forces' retreat has left the Houthis in control of a key Red Sea waterway, and the Egyptian pound has weakened 1.5% to 54.19 per dollar. Egypt combines 14.1% inflation with a 3.8% of GDP current-account deficit, while Jordan's deficit was 5.3% of GDP in 2024. Both would feel any rise in freight, insurance or energy costs quickly.",
+      "title": "Saudi external balance and PIF capital discipline",
+      "description": "Since last week: reports that PIF is seeking to sell 25% of Newcastle United and has shelved a medical distributor's IPO suggest a more cautious approach to capital deployment. Saudi Arabia ran a current-account deficit of 2.6% of GDP in 2025, in contrast to Qatar's 14.8% surplus. Further asset sales, delays or a pullback in domestic spending would be an early signal of strain on the kingdom's funding model.",
       "countries": [
-        "Egypt",
-        "Jordan"
+        "Saudi Arabia"
       ]
     },
     {
       "level": "LOW",
-      "title": "COP31 deadlock over fossil fuels",
-      "description": "COP31 is reported to be on the brink of collapse after the EU rejected a UN climate deal amid a row with Saudi Arabia over fossil fuels. A failed outcome would prolong uncertainty over long-run demand and carbon-policy assumptions in Gulf hydrocarbon planning, though it has no immediate effect on output or prices.",
+      "title": "Structural youth joblessness in Jordan and Morocco",
+      "description": "Youth unemployment stands at 38.9% in Jordan and 21.9% in Morocco, with Egypt at 18.3%. Labour force participation is low at 40.1% in Jordan, 43.9% in Morocco and 44.6% in Egypt. Slower growth or higher import costs from regional disruption would hit these labour markets hardest and raise the risk of social pressure over time.",
       "countries": [
-        "Saudi Arabia"
+        "Jordan",
+        "Morocco",
+        "Egypt"
       ]
     }
   ]
