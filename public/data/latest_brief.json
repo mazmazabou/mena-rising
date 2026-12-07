@@ -1,19 +1,19 @@
 {
   "issue": {
-    "number": "034",
-    "weekOf": "November 30, 2026"
+    "number": "035",
+    "weekOf": "December 7, 2026"
   },
-  "headline": "PIF weighs asset sales and Dubai eyes Islamic bank merger as Gulf capital turns selective",
+  "headline": "UAE's $7bn Ogun deal and Chinese EV push show Gulf capital looking outward",
   "ticker": [
     {
       "label": "EGP/USD",
-      "value": "54.33",
-      "change": -0.3
+      "value": "53.95",
+      "change": 0.1
     },
     {
       "label": "Brent Crude",
-      "value": "$91.80",
-      "change": 0.7
+      "value": "$98.28",
+      "change": -0.9
     },
     {
       "label": "SAR/USD",
@@ -21,22 +21,22 @@
       "change": 0
     },
     {
-      "label": "Morocco GDP Growth",
-      "value": "4.6%",
+      "label": "Saudi GDP Growth",
+      "value": "4.5%",
       "change": null
     },
     {
-      "label": "Turkey Inflation",
-      "value": "34.9%",
+      "label": "Egypt Inflation",
+      "value": "14.1%",
       "change": null
     },
     {
-      "label": "Saudi Current Account",
-      "value": "-2.6%",
+      "label": "Qatar Current Account",
+      "value": "14.8%",
       "change": null
     }
   ],
-  "bottomLine": "Gulf capital is turning more selective: Dubai is reportedly weighing a merger of Dubai Islamic Bank and Emirates Islamic Bank, while Saudi Arabia's PIF is said to be seeking a buyer for a 25% stake in Newcastle United and has shelved a medical distributor's IPO. Buffers are uneven. Saudi Arabia grew 4.5% but ran a current-account deficit of 2.6% of GDP in 2025, against surpluses of 14.8% in Qatar and 15.7% in the UAE (2024). Security risk is moving toward energy infrastructure, with an alleged Houthi attack on a Saudi refinery and Iranian reports of two tankers hitting mines in Hormuz, yet Brent at $91.8 suggests markets still price contained disruption. Importers carry the most exposure, with inflation at 14.1% in Egypt and 34.9% in Turkey.",
+  "bottomLine": "Gulf capital is looking outward: the UAE sealed a reported $7bn investment deal with Nigeria's Ogun state, while Chinese EV investment and Abu Dhabi's AI pitch to Washington point to a push for local production and technology partnerships. Growth remains solid, at 4.6% in Morocco, 4.5% in Saudi Arabia and 4.4% in Egypt, but buffers differ sharply: Qatar (14.8% of GDP) and the UAE (15.7%, 2024) run large current-account surpluses, while Saudi Arabia ran a 2.6% deficit in 2025. The main external risk is energy, as Iran's threat to Gulf oil exports comes with Brent at $98.28, above the $91.8 cited in last issue's brief. Importers are most exposed, with inflation at 14.1% in Egypt and 34.9% in Turkey.",
   "macroPulse": [
     {
       "country": "Saudi Arabia",
@@ -44,44 +44,44 @@
       "metric": "GDP Growth",
       "value": 4.5,
       "unit": "%",
-      "change": 0.8,
+      "change": 1.1,
       "sparkline": [
-        0.8,
-        1.6,
-        2.1,
-        2.9,
-        3.7,
+        7.5,
+        -0.8,
+        2.0,
+        2.8,
+        3.4,
         4.5
       ]
     },
     {
       "country": "Saudi Arabia",
       "flag": "🇸🇦",
-      "metric": "Inflation",
-      "value": 2.0,
-      "unit": "%",
-      "change": 0.1,
+      "metric": "Current Account Balance",
+      "value": -2.6,
+      "unit": "% GDP",
+      "change": -0.6,
       "sparkline": [
-        2.3,
-        2.5,
-        2.3,
-        1.7,
-        1.9,
-        2.0
+        13.6,
+        3.2,
+        -0.5,
+        -1.4,
+        -2.0,
+        -2.6
       ]
     },
     {
       "country": "UAE",
       "flag": "🇦🇪",
-      "metric": "GDP Growth (2024)",
+      "metric": "GDP Growth",
       "value": 4.0,
       "unit": "%",
       "change": 0.1,
       "sparkline": [
+        5.5,
+        7.5,
         3.6,
-        3.8,
-        4.1,
-        3.9,
+        4.3,
         3.9,
         4.0
       ]
@@ -89,16 +89,16 @@
     {
       "country": "UAE",
       "flag": "🇦🇪",
-      "metric": "Current Account Balance (2024)",
+      "metric": "Current Account Balance",
       "value": 15.7,
       "unit": "% GDP",
-      "change": 0.7,
+      "change": 1.5,
       "sparkline": [
         9.0,
-        11.5,
-        13.0,
+        11.7,
+        8.9,
+        12.6,
         14.2,
-        15.0,
         15.7
       ]
     },
@@ -108,13 +108,13 @@
       "metric": "Inflation",
       "value": 14.1,
       "unit": "%",
-      "change": -2.1,
+      "change": -6.3,
       "sparkline": [
+        8.5,
+        13.9,
         33.9,
         28.3,
-        24.5,
-        19.0,
-        16.2,
+        20.4,
         14.1
       ]
     },
@@ -124,13 +124,13 @@
       "metric": "GDP Growth",
       "value": 4.4,
       "unit": "%",
-      "change": 0.3,
+      "change": 0.8,
       "sparkline": [
+        3.3,
+        6.7,
         3.8,
         2.4,
-        2.4,
         3.6,
-        4.1,
         4.4
       ]
     },
@@ -140,30 +140,30 @@
       "metric": "Current Account Balance",
       "value": 14.8,
       "unit": "% GDP",
-      "change": -0.2,
+      "change": 1.3,
       "sparkline": [
-        26.0,
-        18.0,
-        16.5,
-        15.2,
-        15.0,
+        14.6,
+        26.7,
+        17.6,
+        16.0,
+        13.5,
         14.8
       ]
     },
     {
       "country": "Qatar",
       "flag": "🇶🇦",
-      "metric": "GDP Growth",
-      "value": 2.9,
+      "metric": "Inflation",
+      "value": 1.3,
       "unit": "%",
-      "change": 0.3,
+      "change": 0,
       "sparkline": [
+        2.3,
+        5.0,
+        3.0,
         1.2,
-        1.6,
-        2.4,
-        2.0,
-        2.6,
-        2.9
+        1.3,
+        1.3
       ]
     },
     {
@@ -172,13 +172,13 @@
       "metric": "GDP Growth",
       "value": 4.6,
       "unit": "%",
-      "change": 0.5,
+      "change": 0.8,
       "sparkline": [
-        3.0,
+        8.0,
+        1.3,
         3.4,
-        3.8,
         3.2,
-        4.1,
+        3.8,
         4.6
       ]
     },
@@ -190,10 +190,10 @@
       "unit": "%",
       "change": -0.2,
       "sparkline": [
-        6.1,
         1.4,
+        6.6,
+        6.1,
         0.9,
-        1.1,
         0.9,
         0.7
       ]
@@ -204,13 +204,13 @@
       "metric": "Inflation",
       "value": 34.9,
       "unit": "%",
-      "change": -1.6,
+      "change": -9.5,
       "sparkline": [
-        64.8,
+        19.6,
+        72.3,
+        53.9,
         58.5,
-        48.0,
-        41.0,
-        36.5,
+        44.4,
         34.9
       ]
     },
@@ -220,39 +220,39 @@
       "metric": "GDP Growth",
       "value": 3.6,
       "unit": "%",
-      "change": 0.3,
+      "change": 0.7,
       "sparkline": [
+        11.4,
         5.5,
-        4.8,
-        3.0,
-        2.8,
-        3.3,
+        5.1,
+        3.2,
+        2.9,
         3.6
       ]
     }
   ],
   "notableFlows": [
-    "Dubai is reportedly considering a merger of Dubai Islamic Bank and Emirates Islamic Bank, according to a report that has not been confirmed by either lender. A deal would consolidate two of the emirate's largest Islamic franchises and fit a wider push toward scale in Gulf banking, though no terms or timetable have been disclosed.",
-    "Saudi Arabia's PIF is reportedly looking to sell a 25% minority stake in Newcastle United, per the FT, and has separately shelved the IPO of a medical distributor. Neither the sale nor the reason for the delay has been confirmed by the fund, but together they point to a more selective approach to deploying and monetising assets.",
-    "An alleged Houthi attack on a Saudi refinery and Iran's report that two tankers struck mines in the Strait of Hormuz put energy infrastructure and shipping lanes back in focus, and a Houthi strike on the PIF tower is now reported to have injured 11 people. Brent at $91.8 shows no pricing of a supply disruption so far, so the near-term cost channels are insurance, freight and operational continuity.",
-    "SPL ANT Saudi has received a major electronic money institution (EMI) licence from the Saudi Central Bank (SAMA), a sign that the kingdom's fintech licensing pipeline keeps advancing. It adds to the payments and digital-finance build-out that supports Saudi growth of 4.5%, though the licence's commercial scale is not yet clear."
+    "The UAE and Nigeria's Ogun state have sealed a $7bn investment deal, according to The Punch, deepening Gulf capital's push into African markets. Sector breakdown and disbursement timing were not in the reporting, so the pace of deployment is the thing to watch.",
+    "Chinese EV investment in the Gulf is gathering pace as regional governments push for local production, per Fortune. The shift would tie Gulf industrial diversification more closely to Chinese manufacturers and reduce reliance on imported vehicles.",
+    "Formula 1 has agreed a new deal to race in Abu Dhabi through 2040, locking in a long-term sports and tourism anchor for the emirate. Separately, commentary on how Abu Dhabi can help the US scale up AI underlines the UAE's ambition to act as a compute and capital partner for American technology firms.",
+    "Iran has threatened Gulf oil exports while President Trump says he is not looking for a deal, even as Iran's president says Tehran is ready for dialogue. Brent at $98.28 is above last issue's $91.8, though the latest weekly change reads -0.9% and WTI is up 4.8%, so the market is not yet pricing a clear supply loss."
   ],
   "dealsToWatch": [
     {
-      "name": "Dubai Islamic Bank–Emirates Islamic Bank Merger",
-      "parties": "Dubai Islamic Bank · Emirates Islamic · Emirates NBD",
-      "value": "Undisclosed",
-      "status": "Under Review"
-    },
-    {
-      "name": "PIF Sale of 25% Newcastle United Stake",
-      "parties": "PIF · Newcastle United · Prospective buyers",
-      "value": "Undisclosed",
+      "name": "UAE–Ogun State Investment Agreement",
+      "parties": "UAE · Ogun State (Nigeria)",
+      "value": "$7B",
       "status": "Active"
     },
     {
-      "name": "Shelved Saudi Medical Distributor IPO",
-      "parties": "PIF · Saudi medical distributor (unnamed)",
+      "name": "UAE BrahMos Missile Purchase",
+      "parties": "UAE · India",
+      "value": "$0.8B",
+      "status": "In Progress"
+    },
+    {
+      "name": "US–Saudi Civil Nuclear Cooperation Deal",
+      "parties": "United States · Saudi Arabia",
       "value": "Undisclosed",
       "status": "Under Review"
     }
@@ -300,7 +300,7 @@
       {
         "country": "UAE",
         "rank": 1,
-        "score": 82
+        "score": 84
       },
       {
         "country": "Saudi Arabia",
@@ -310,54 +310,53 @@
       {
         "country": "Qatar",
         "rank": 3,
-        "score": 69
+        "score": 68
+      },
+      {
+        "country": "Bahrain",
+        "rank": 4,
+        "score": 57
       },
       {
         "country": "Turkey",
-        "rank": 4,
-        "score": 63
-      },
-      {
-        "country": "Egypt",
         "rank": 5,
-        "score": 54
+        "score": 52
       }
     ],
     "techJobs": {
       "trend": "up",
-      "change": 14,
-      "context": "AI-estimated: hiring for AI, data and fintech roles keeps growing fastest in the UAE and Saudi Arabia, helped by new payments licensing and digital-infrastructure spending."
+      "change": 12,
+      "context": "Gulf AI, data-centre and EV manufacturing commitments are expanding demand for engineering and data roles, though talent is still largely imported."
     }
   },
   "risks": [
     {
-      "level": "CRITICAL",
-      "title": "Gulf war now reaching energy infrastructure and shipping lanes",
-      "description": "Since last week: an alleged Houthi attack hit a Saudi refinery, Iran reported two tankers striking mines in the Strait of Hormuz, and a Houthi strike on the PIF tower is now reported to have injured 11 people. These moves widen the target set from financial and military sites to oil assets and shipping. Brent at $91.8 shows the market still prices contained disruption, leaving it exposed to a sharper repricing if Hormuz traffic or Saudi output is hit.",
+      "level": "HIGH",
+      "title": "Iran threat to Gulf oil exports",
+      "description": "Since last week: Iran has threatened Gulf oil exports, Trump says he is not looking for a deal, and Iran's president says Tehran is ready for dialogue despite US strikes. Brent stands at $98.28, up from $91.8 in last issue's brief, even though the latest weekly change reads -0.9%. A move from threat to action on Hormuz or Gulf output would hit export-dependent budgets and push costs onto importers such as Egypt (14.1% inflation) and Turkey (34.9%).",
       "countries": [
-        "Saudi Arabia",
         "Iran",
-        "Bahrain",
+        "Saudi Arabia",
         "UAE",
-        "Qatar"
+        "Egypt",
+        "Turkey"
       ]
     },
     {
       "level": "MEDIUM",
-      "title": "Saudi external balance and PIF capital discipline",
-      "description": "Since last week: reports that PIF is seeking to sell 25% of Newcastle United and has shelved a medical distributor's IPO suggest a more cautious approach to capital deployment. Saudi Arabia ran a current-account deficit of 2.6% of GDP in 2025, in contrast to Qatar's 14.8% surplus. Further asset sales, delays or a pullback in domestic spending would be an early signal of strain on the kingdom's funding model.",
+      "title": "UAE–Sudan diplomatic rift after Quad exit",
+      "description": "The UAE has withdrawn from the Quad group set up to end the war in Sudan, and Sudan has welcomed the move while calling for an end to 'interference' in its affairs. The step reduces the UAE's role in mediation and could complicate its commercial and political position across the Red Sea and Horn of Africa corridor, just as it deepens African investment such as the $7bn Ogun deal.",
       "countries": [
-        "Saudi Arabia"
+        "UAE",
+        "Sudan"
       ]
     },
     {
       "level": "LOW",
-      "title": "Structural youth joblessness in Jordan and Morocco",
-      "description": "Youth unemployment stands at 38.9% in Jordan and 21.9% in Morocco, with Egypt at 18.3%. Labour force participation is low at 40.1% in Jordan, 43.9% in Morocco and 44.6% in Egypt. Slower growth or higher import costs from regional disruption would hit these labour markets hardest and raise the risk of social pressure over time.",
+      "title": "US political opposition to Saudi nuclear deal",
+      "description": "Democrats are seeking to block President Trump's nuclear deal with Saudi Arabia, while Jared Kushner has filed a defamation suit over a book alleging he controlled a Saudi 'slush fund'. Neither has changed terms so far, but congressional resistance and reputational scrutiny could delay Saudi-US technology and investment cooperation.",
       "countries": [
-        "Jordan",
-        "Morocco",
-        "Egypt"
+        "Saudi Arabia"
       ]
     }
   ]
