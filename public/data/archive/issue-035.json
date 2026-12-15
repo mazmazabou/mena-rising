@@ -1,0 +1,363 @@
+{
+  "issue": {
+    "number": "035",
+    "weekOf": "December 7, 2026"
+  },
+  "headline": "UAE's $7bn Ogun deal and Chinese EV push show Gulf capital looking outward",
+  "ticker": [
+    {
+      "label": "EGP/USD",
+      "value": "53.95",
+      "change": 0.1
+    },
+    {
+      "label": "Brent Crude",
+      "value": "$98.28",
+      "change": -0.9
+    },
+    {
+      "label": "SAR/USD",
+      "value": "3.75",
+      "change": 0
+    },
+    {
+      "label": "Saudi GDP Growth",
+      "value": "4.5%",
+      "change": null
+    },
+    {
+      "label": "Egypt Inflation",
+      "value": "14.1%",
+      "change": null
+    },
+    {
+      "label": "Qatar Current Account",
+      "value": "14.8%",
+      "change": null
+    }
+  ],
+  "bottomLine": "Gulf capital is looking outward: the UAE sealed a reported $7bn investment deal with Nigeria's Ogun state, while Chinese EV investment and Abu Dhabi's AI pitch to Washington point to a push for local production and technology partnerships. Growth remains solid, at 4.6% in Morocco, 4.5% in Saudi Arabia and 4.4% in Egypt, but buffers differ sharply: Qatar (14.8% of GDP) and the UAE (15.7%, 2024) run large current-account surpluses, while Saudi Arabia ran a 2.6% deficit in 2025. The main external risk is energy, as Iran's threat to Gulf oil exports comes with Brent at $98.28, above the $91.8 cited in last issue's brief. Importers are most exposed, with inflation at 14.1% in Egypt and 34.9% in Turkey.",
+  "macroPulse": [
+    {
+      "country": "Saudi Arabia",
+      "flag": "🇸🇦",
+      "metric": "GDP Growth",
+      "value": 4.5,
+      "unit": "%",
+      "change": 1.1,
+      "sparkline": [
+        7.5,
+        -0.8,
+        2.0,
+        2.8,
+        3.4,
+        4.5
+      ]
+    },
+    {
+      "country": "Saudi Arabia",
+      "flag": "🇸🇦",
+      "metric": "Current Account Balance",
+      "value": -2.6,
+      "unit": "% GDP",
+      "change": -0.6,
+      "sparkline": [
+        13.6,
+        3.2,
+        -0.5,
+        -1.4,
+        -2.0,
+        -2.6
+      ]
+    },
+    {
+      "country": "UAE",
+      "flag": "🇦🇪",
+      "metric": "GDP Growth",
+      "value": 4.0,
+      "unit": "%",
+      "change": 0.1,
+      "sparkline": [
+        5.5,
+        7.5,
+        3.6,
+        4.3,
+        3.9,
+        4.0
+      ]
+    },
+    {
+      "country": "UAE",
+      "flag": "🇦🇪",
+      "metric": "Current Account Balance",
+      "value": 15.7,
+      "unit": "% GDP",
+      "change": 1.5,
+      "sparkline": [
+        9.0,
+        11.7,
+        8.9,
+        12.6,
+        14.2,
+        15.7
+      ]
+    },
+    {
+      "country": "Egypt",
+      "flag": "🇪🇬",
+      "metric": "Inflation",
+      "value": 14.1,
+      "unit": "%",
+      "change": -6.3,
+      "sparkline": [
+        8.5,
+        13.9,
+        33.9,
+        28.3,
+        20.4,
+        14.1
+      ]
+    },
+    {
+      "country": "Egypt",
+      "flag": "🇪🇬",
+      "metric": "GDP Growth",
+      "value": 4.4,
+      "unit": "%",
+      "change": 0.8,
+      "sparkline": [
+        3.3,
+        6.7,
+        3.8,
+        2.4,
+        3.6,
+        4.4
+      ]
+    },
+    {
+      "country": "Qatar",
+      "flag": "🇶🇦",
+      "metric": "Current Account Balance",
+      "value": 14.8,
+      "unit": "% GDP",
+      "change": 1.3,
+      "sparkline": [
+        14.6,
+        26.7,
+        17.6,
+        16.0,
+        13.5,
+        14.8
+      ]
+    },
+    {
+      "country": "Qatar",
+      "flag": "🇶🇦",
+      "metric": "Inflation",
+      "value": 1.3,
+      "unit": "%",
+      "change": 0,
+      "sparkline": [
+        2.3,
+        5.0,
+        3.0,
+        1.2,
+        1.3,
+        1.3
+      ]
+    },
+    {
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "metric": "GDP Growth",
+      "value": 4.6,
+      "unit": "%",
+      "change": 0.8,
+      "sparkline": [
+        8.0,
+        1.3,
+        3.4,
+        3.2,
+        3.8,
+        4.6
+      ]
+    },
+    {
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "metric": "Inflation",
+      "value": 0.7,
+      "unit": "%",
+      "change": -0.2,
+      "sparkline": [
+        1.4,
+        6.6,
+        6.1,
+        0.9,
+        0.9,
+        0.7
+      ]
+    },
+    {
+      "country": "Turkey",
+      "flag": "🇹🇷",
+      "metric": "Inflation",
+      "value": 34.9,
+      "unit": "%",
+      "change": -9.5,
+      "sparkline": [
+        19.6,
+        72.3,
+        53.9,
+        58.5,
+        44.4,
+        34.9
+      ]
+    },
+    {
+      "country": "Turkey",
+      "flag": "🇹🇷",
+      "metric": "GDP Growth",
+      "value": 3.6,
+      "unit": "%",
+      "change": 0.7,
+      "sparkline": [
+        11.4,
+        5.5,
+        5.1,
+        3.2,
+        2.9,
+        3.6
+      ]
+    }
+  ],
+  "notableFlows": [
+    "The UAE and Nigeria's Ogun state have sealed a $7bn investment deal, according to The Punch, deepening Gulf capital's push into African markets. Sector breakdown and disbursement timing were not in the reporting, so the pace of deployment is the thing to watch.",
+    "Chinese EV investment in the Gulf is gathering pace as regional governments push for local production, per Fortune. The shift would tie Gulf industrial diversification more closely to Chinese manufacturers and reduce reliance on imported vehicles.",
+    "Formula 1 has agreed a new deal to race in Abu Dhabi through 2040, locking in a long-term sports and tourism anchor for the emirate. Separately, commentary on how Abu Dhabi can help the US scale up AI underlines the UAE's ambition to act as a compute and capital partner for American technology firms.",
+    "Iran has threatened Gulf oil exports while President Trump says he is not looking for a deal, even as Iran's president says Tehran is ready for dialogue. Brent at $98.28 is above last issue's $91.8, though the latest weekly change reads -0.9% and WTI is up 4.8%, so the market is not yet pricing a clear supply loss."
+  ],
+  "dealsToWatch": [
+    {
+      "name": "UAE–Ogun State Investment Agreement",
+      "parties": "UAE · Ogun State (Nigeria)",
+      "value": "$7B",
+      "status": "Active"
+    },
+    {
+      "name": "UAE BrahMos Missile Purchase",
+      "parties": "UAE · India",
+      "value": "$0.8B",
+      "status": "In Progress"
+    },
+    {
+      "name": "US–Saudi Civil Nuclear Cooperation Deal",
+      "parties": "United States · Saudi Arabia",
+      "value": "Undisclosed",
+      "status": "Under Review"
+    }
+  ],
+  "laborSignals": {
+    "youthUnemployment": [
+      {
+        "country": "Jordan",
+        "value": 38.9
+      },
+      {
+        "country": "Morocco",
+        "value": 21.9
+      },
+      {
+        "country": "Egypt",
+        "value": 18.3
+      },
+      {
+        "country": "Turkey",
+        "value": 16.0
+      },
+      {
+        "country": "Oman",
+        "value": 13.9
+      },
+      {
+        "country": "Saudi Arabia",
+        "value": 10.0
+      },
+      {
+        "country": "UAE",
+        "value": 6.5
+      },
+      {
+        "country": "Bahrain",
+        "value": 5.4
+      },
+      {
+        "country": "Qatar",
+        "value": 0.6
+      }
+    ],
+    "aiAdoption": [
+      {
+        "country": "UAE",
+        "rank": 1,
+        "score": 84
+      },
+      {
+        "country": "Saudi Arabia",
+        "rank": 2,
+        "score": 76
+      },
+      {
+        "country": "Qatar",
+        "rank": 3,
+        "score": 68
+      },
+      {
+        "country": "Bahrain",
+        "rank": 4,
+        "score": 57
+      },
+      {
+        "country": "Turkey",
+        "rank": 5,
+        "score": 52
+      }
+    ],
+    "techJobs": {
+      "trend": "up",
+      "change": 12,
+      "context": "Gulf AI, data-centre and EV manufacturing commitments are expanding demand for engineering and data roles, though talent is still largely imported."
+    }
+  },
+  "risks": [
+    {
+      "level": "HIGH",
+      "title": "Iran threat to Gulf oil exports",
+      "description": "Since last week: Iran has threatened Gulf oil exports, Trump says he is not looking for a deal, and Iran's president says Tehran is ready for dialogue despite US strikes. Brent stands at $98.28, up from $91.8 in last issue's brief, even though the latest weekly change reads -0.9%. A move from threat to action on Hormuz or Gulf output would hit export-dependent budgets and push costs onto importers such as Egypt (14.1% inflation) and Turkey (34.9%).",
+      "countries": [
+        "Iran",
+        "Saudi Arabia",
+        "UAE",
+        "Egypt",
+        "Turkey"
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "title": "UAE–Sudan diplomatic rift after Quad exit",
+      "description": "The UAE has withdrawn from the Quad group set up to end the war in Sudan, and Sudan has welcomed the move while calling for an end to 'interference' in its affairs. The step reduces the UAE's role in mediation and could complicate its commercial and political position across the Red Sea and Horn of Africa corridor, just as it deepens African investment such as the $7bn Ogun deal.",
+      "countries": [
+        "UAE",
+        "Sudan"
+      ]
+    },
+    {
+      "level": "LOW",
+      "title": "US political opposition to Saudi nuclear deal",
+      "description": "Democrats are seeking to block President Trump's nuclear deal with Saudi Arabia, while Jared Kushner has filed a defamation suit over a book alleging he controlled a Saudi 'slush fund'. Neither has changed terms so far, but congressional resistance and reputational scrutiny could delay Saudi-US technology and investment cooperation.",
+      "countries": [
+        "Saudi Arabia"
+      ]
+    }
+  ]
+}
