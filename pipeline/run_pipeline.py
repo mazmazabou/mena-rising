@@ -19,6 +19,7 @@ from pathlib import Path
 import config  # config.py loads .env automatically
 import collect_data
 import generate_brief
+from reconcile import load_prior_issue
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -169,6 +170,9 @@ def main():
             log.error("Fatal error during data collection: %s", e)
             sys.exit(1)
 
+    # Capture prior brief before Phase 2 overwrites latest_brief.json
+    previous_brief = generate_brief.load_previous_brief()
+
     # Phase 2: Generate AI brief
     if not args.fetch_only:
         try:
@@ -202,8 +206,9 @@ def main():
         log.error("No brief data produced")
         sys.exit(1)
 
-    # Validate
-    errors, warnings = generate_brief.validate_brief(brief)
+    # Validate (reconciling against the prior issue and checking for caveats)
+    prior_for_validation = previous_brief or load_prior_issue(brief)
+    errors, warnings = generate_brief.validate_brief(brief, previous=prior_for_validation)
     if warnings:
         log.warning("Validation warnings:")
         for w in warnings:

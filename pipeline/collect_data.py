@@ -123,17 +123,86 @@ def _fetch_fred_series(series_id: str, num_observations: int = 50) -> list[dict]
         return []
 
 
+def _parse_iso_date(date_str: str) -> datetime | None:
+    """Parse a YYYY-MM-DD date prefix, returning None on invalid input."""
+    try:
+        return datetime.strptime(str(date_str)[:10], "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return None
+
+
+def _find_record_on_or_before(
+    dated_records: list[tuple[datetime, dict]],
+    target: datetime,
+    max_lookback_days: int = 7,
+) -> tuple[datetime, dict] | None:
+    """Return the latest record on or before target within max_lookback_days."""
+    earliest = target - timedelta(days=max_lookback_days)
+    candidates = [(dt, rec) for dt, rec in dated_records if earliest <= dt <= target]
+    return candidates[-1] if candidates else None
+
+
 def _oil_from_records(records: list[dict]) -> dict:
-    """Convert FRED/yfinance records to {value, change_pct, sparkline}."""
+    """Convert FRED (daily) or yfinance (weekly) records to {value, change_pct, sparkline}.
+
+    Uses actual record dates so daily FRED series (DCOILBRENTEU / DCOILWTICO)
+    compute a true ~7-day weekly change and weekly-cadence sparkline rather than
+    a 1-day session-over-session change.
+    """
     if not records:
         return {"value": None, "change_pct": None, "sparkline": []}
-    recent = records[-SPARKLINE_POINTS:]
-    sparkline = [round(r["value"], 2) for r in recent]
-    latest = recent[-1]["value"]
+
+    dated = []
+    for r in records:
+        dt = _parse_iso_date(r.get("date", ""))
+        if dt is not None:
+            dated.append((dt, r))
+    dated.sort(key=lambda item: item[0])
+
+    if not dated:
+        recent = records[-SPARKLINE_POINTS:]
+        latest = recent[-1]["value"]
+        return {
+            "value": round(latest, 2),
+            "change_pct": None,
+            "sparkline": [round(r["value"], 2) for r in recent],
+        }
+
+    latest_dt, latest_rec = dated[-1]
+    latest_val = latest_rec["value"]
+
+    prev_match = _find_record_on_or_before(dated, latest_dt - timedelta(days=7), max_lookback_days=7)
     change_pct = None
-    if len(recent) >= 2 and recent[-2]["value"] != 0:
-        change_pct = round(((latest - recent[-2]["value"]) / recent[-2]["value"]) * 100, 1)
-    return {"value": round(latest, 2), "change_pct": change_pct, "sparkline": sparkline}
+    prev_date = None
+    if prev_match is not None:
+        _, prev_rec = prev_match
+        prev_val = prev_rec["value"]
+        prev_date = prev_rec["date"]
+        if prev_val:
+            change_pct = round(((latest_val - prev_val) / prev_val) * 100, 1)
+
+    weekly_points = []
+    seen_dates = set()
+    for weeks_back in range(SPARKLINE_POINTS - 1, -1, -1):
+        target = latest_dt - timedelta(days=7 * weeks_back)
+        match = _find_record_on_or_before(dated, target, max_lookback_days=7)
+        if match is not None and match[1]["date"] not in seen_dates:
+            seen_dates.add(match[1]["date"])
+            weekly_points.append(round(match[1]["value"], 2))
+
+    sparkline = (
+        weekly_points
+        if len(weekly_points) >= 2
+        else [round(r["value"], 2) for _, r in dated[-SPARKLINE_POINTS:]]
+    )
+
+    return {
+        "value": round(latest_val, 2),
+        "change_pct": change_pct,
+        "sparkline": sparkline,
+        "as_of": latest_rec["date"],
+        "prev_date": prev_date,
+    }
 
 
 def fetch_fred() -> dict:
@@ -213,7 +282,12 @@ def fetch_finnhub() -> dict:
             change_pct = None
             if prev and prev != 0:
                 change_pct = round(((latest - prev) / prev) * 100, 1)
-            result[pair_name] = {"rate": round(latest, 4), "change_pct": change_pct}
+            result[pair_name] = {
+                "rate": round(latest, 4),
+                "change_pct": change_pct,
+                "as_of": records[-1]["date"],
+                "prev_date": records[-2]["date"] if len(records) >= 2 else None,
+            }
         else:
             result[pair_name] = {"rate": None, "change_pct": None}
 

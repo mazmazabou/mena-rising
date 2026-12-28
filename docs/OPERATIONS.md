@@ -31,8 +31,19 @@ All in `pipeline/generate_brief.py`:
   - **A.** Lead with a security story only if it escalated this week in a specific named way (new front, major oil move, policy change); otherwise lead with the biggest economy/business story.
   - **B.** `notableFlows[0]` is always the biggest non-security story (IPOs, central banks, megaprojects, sovereign funds, Gulf AI/tech deals).
   - **C.** A risk repeated from the previous issue must open its description with "Since last week:" and say what changed; a materially escalated risk must stay.
+  - **D.** Never print internal data warnings, feed-discrepancy caveats, reconciliation disclaimers, or API/GDELT outage notes to subscribers; omit unverified percent changes silently (`change: null`).
 - `load_previous_brief()` / `format_previous_brief()` feed the previous issue into the prompt (read from `latest_brief.json` before it is overwritten).
 - `check_repeated_risks()` logs a soft warning if a repeated risk lacks "Since last week:".
+
+## Price reconciliation & subscriber-caveat guardrail (from Issue #039 on)
+
+`pipeline/reconcile.py` guards against weekly percent-change mismatches (such as Issue #038, where daily FRED oil series `DCOILBRENTEU`/`DCOILWTICO` produced 1-day changes of +1.1%/+2.6% instead of 7-day changes of +11.7%/+11.5%):
+
+- **Root-cause fix (`collect_data.py`):** `_oil_from_records()` uses record dates (`latest_date - 7 days`, holiday buffer up to 7 additional days) to compute true weekly % changes and a weekly-cadence sparkline for both daily FRED series and weekly yfinance fallback.
+- **Stage 1 — Pre-generation (`generate_brief.py`):** `reconcile_payload()` compares every collected commodity/FX price and stated `change_pct` against the prior issue (`marketSnapshot`, ticker, or prose fallback). Any `change_pct` disagreeing by more than `PRICE_CHANGE_TOLERANCE_PP` (1.0 pp in `config.py`) is stripped (`None`) before Claude runs.
+- **Stage 2 — Post-generation (`generate_brief.py` / `run_pipeline.py`):** `validate_brief()` runs `check_brief_guardrails()` (ticker, market macroPulse, and prose price/% reconciliation plus `find_data_caveats()`). Failures trigger Claude's retry; unresolved failures refuse to overwrite `latest_brief.json` and exit 2 (blocking commit/push and send, firing the failure alert).
+- **Stage 3 — Pre-send (`send_newsletter.py`):** `verify_brief_for_send()` reconciles `latest_brief.json` against the prior archived issue before creating a Resend broadcast and exits 1 (blocking the send) on any mismatch or subscriber-facing caveat.
+- **Tests:** `cd pipeline && python3 -m unittest test_reconcile.py -v`.
 
 Supporting input: `fetch_news()` in `pipeline/collect_data.py` runs two NewsAPI queries — a general MENA one and a title-only business query (IPO, central bank, PIF, Mubadala, data center, AI, deal, megaproject…) — tagged by `category` so the prompt gets a separate "BUSINESS & MARKETS HEADLINES" section.
 

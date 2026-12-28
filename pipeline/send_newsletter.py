@@ -9,9 +9,12 @@ import logging
 import sys
 from html import escape
 
+from pathlib import Path
+
 import resend
 
-from config import OUTPUT_FILE, RESEND_API_KEY, RESEND_AUDIENCE_ID
+from config import ARCHIVE_DIR, OUTPUT_FILE, RESEND_API_KEY, RESEND_AUDIENCE_ID
+from reconcile import check_brief_guardrails, load_prior_issue
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -204,8 +207,26 @@ def build_html(brief: dict, asset_base: str = SITE_URL) -> str:
 </html>"""
 
 
+def verify_brief_for_send(brief: dict, archive_dir: Path | None = None) -> list[str]:
+    """Run pre-send price reconciliation and caveat guardrails against the prior issue."""
+    resolved_archive = archive_dir if archive_dir is not None else ARCHIVE_DIR
+    previous = load_prior_issue(brief, archive_dir=resolved_archive)
+    if previous is None:
+        log.info("No prior archived issue found for reconciliation — running caveat check only")
+    return check_brief_guardrails(brief, previous)
+
+
 def send_newsletter():
-    """Load brief, build HTML, and broadcast via Resend."""
+    """Load brief, verify guardrails, build HTML, and broadcast via Resend."""
+    brief = load_brief()
+
+    guardrail_errors = verify_brief_for_send(brief)
+    if guardrail_errors:
+        log.error("Newsletter send BLOCKED by guardrail (%d issue(s)):", len(guardrail_errors))
+        for err in guardrail_errors:
+            log.error("  - %s", err)
+        sys.exit(1)
+
     if not RESEND_API_KEY:
         log.error("RESEND_API_KEY not set")
         sys.exit(1)
@@ -215,7 +236,6 @@ def send_newsletter():
 
     resend.api_key = RESEND_API_KEY
 
-    brief = load_brief()
     issue_num = brief.get("issue", {}).get("number", "?")
     week_of = brief.get("issue", {}).get("weekOf", "")
     html = build_html(brief)

@@ -12,6 +12,11 @@ from pathlib import Path
 import anthropic
 
 from config import ANTHROPIC_API_KEY, CLAUDE_MODEL, COUNTRIES, DATA_PAYLOAD_FILE, LOGS_DIR, OUTPUT_FILE
+from reconcile import (
+    check_brief_guardrails,
+    extract_market_snapshot,
+    reconcile_payload,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -122,14 +127,26 @@ def build_user_prompt(data_payload: dict, issue_metadata: dict, previous: dict |
     comm_lines = []
     for name, vals in commodities.items():
         if isinstance(vals, dict) and vals.get("value") is not None:
-            comm_lines.append(f"  {name}: ${vals['value']} (change: {vals.get('change_pct', 'N/A')}%)")
+            chg = vals.get("change_pct")
+            if chg is None:
+                comm_lines.append(
+                    f"  {name}: ${vals['value']} (weekly change: omitted — report price level only; set ticker change to null)"
+                )
+            else:
+                comm_lines.append(f"  {name}: ${vals['value']} (weekly change: {chg:+.1f}%)")
 
     # Format FX
     fx = data_payload.get("fx", {})
     fx_lines = []
     for pair, vals in fx.items():
         if isinstance(vals, dict) and vals.get("rate") is not None:
-            fx_lines.append(f"  {pair}: {vals['rate']} (change: {vals.get('change_pct', 'N/A')}%)")
+            chg = vals.get("change_pct")
+            if chg is None:
+                fx_lines.append(
+                    f"  {pair}: {vals['rate']} (weekly change: omitted — report rate only; set ticker change to null)"
+                )
+            else:
+                fx_lines.append(f"  {pair}: {vals['rate']} (weekly change: {chg:+.1f}%)")
 
     # Format news headlines
     news = data_payload.get("news_headlines", [])
@@ -309,16 +326,22 @@ C. NO STALE REPEATS: Compare against PREVIOUS ISSUE. A risk may cover the same t
    if the headlines show a security situation escalating this week (evacuations, new military deployments,
    attacks on new targets or shipping), it appears as a HIGH or CRITICAL risk even when it is not the lead.
    Likewise, do not repeat last week's notableFlows or bottomLine
-   points unless there is new information."""
+   points unless there is new information.
+D. NO INTERNAL DATA CAVEATS: NEVER print data-quality warnings, feed-discrepancy caveats, reconciliation
+   disclaimers, or pipeline/API-outage notes to subscribers (e.g. never mention "the feed", "do not reconcile",
+   "does not match", "should be verified", "need checking", "GDELT", or missing WDI feeds). If a weekly
+   percentage change is omitted above or cannot be verified against the previous issue, report ONLY the
+   verified price level (and set ticker "change" to null) — omit the unverified percentage silently without
+   any caveat or meta-commentary."""
 
 
 # ── Validation ───────────────────────────────────────────────────────────────
 
-def validate_brief(brief: dict) -> tuple[list[str], list[str]]:
-    """Validate the completed brief against expected schema.
+def validate_brief(brief: dict, previous: dict | None = None) -> tuple[list[str], list[str]]:
+    """Validate the completed brief against expected schema and price/caveat guardrails.
 
     Returns (errors, warnings):
-      - errors: structural failures that break the frontend (exit code 2)
+      - errors: structural, price-reconciliation, or subscriber-caveat failures (exit code 2)
       - warnings: content variation that doesn't break the frontend (logged, exit code 0)
     """
     errors = []
@@ -371,6 +394,9 @@ def validate_brief(brief: dict) -> tuple[list[str], list[str]]:
     if not isinstance(ls.get("techJobs"), dict):
         errors.append("laborSignals.techJobs should be an object")
 
+    # Price reconciliation (against prior issue) and subscriber-facing caveat guardrail
+    errors.extend(check_brief_guardrails(brief, previous))
+
     return errors, warnings
 
 
@@ -389,7 +415,11 @@ def check_repeated_risks(brief: dict, previous: dict | None) -> list[str]:
 
 # ── Claude API ───────────────────────────────────────────────────────────────
 
-def call_claude_with_retry(system_prompt: str, user_prompt: str) -> dict:
+def call_claude_with_retry(
+    system_prompt: str,
+    user_prompt: str,
+    previous: dict | None = None,
+) -> dict:
     """Call Claude API, validate response, retry once with error feedback if validation fails."""
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
@@ -427,7 +457,7 @@ def call_claude_with_retry(system_prompt: str, user_prompt: str) -> dict:
         _log_claude_response(raw_text, attempt=1)
 
         # Validate
-        errors, warnings = validate_brief(result)
+        errors, warnings = validate_brief(result, previous=previous)
         if not errors:
             if warnings:
                 log.warning("Validation warnings (non-blocking): %s", warnings)
@@ -441,7 +471,9 @@ def call_claude_with_retry(system_prompt: str, user_prompt: str) -> dict:
         feedback = (
             "Your previous response had these validation errors:\n"
             + "\n".join(f"- {issue}" for issue in errors)
-            + "\n\nPlease fix these issues and return the corrected JSON."
+            + "\n\nPlease fix these issues and return the corrected JSON. "
+            "Do not print any data-warning caveats or feed-reconciliation notes to readers; "
+            "if a weekly percent change cannot be verified, omit it and set ticker change to null."
         )
         messages.append({"role": "assistant", "content": raw_text})
         messages.append({"role": "user", "content": feedback})
@@ -449,7 +481,7 @@ def call_claude_with_retry(system_prompt: str, user_prompt: str) -> dict:
         raw_text_2, result_2 = _call(messages)
         _log_claude_response(raw_text_2, attempt=2)
 
-        errors_2, warnings_2 = validate_brief(result_2)
+        errors_2, warnings_2 = validate_brief(result_2, previous=previous)
         if errors_2:
             log.warning("Validation errors remain after retry: %s", errors_2)
         if warnings_2:
@@ -490,26 +522,49 @@ def generate_brief(payload_path: str | None = None) -> dict:
     issue_metadata = compute_issue_metadata()
     previous = load_previous_brief()
 
-    system_prompt = build_system_prompt()
-    user_prompt = build_user_prompt(data_payload, issue_metadata, previous)
+    # Reconcile collected market prices against the prior issue before prompting;
+    # strip any feed percent change that disagrees beyond tolerance.
+    reconciled_payload, discrepancies = reconcile_payload(data_payload, previous)
+    if discrepancies:
+        log.warning(
+            "Price reconciliation stripped %d unverified feed change(s) before generation:",
+            len(discrepancies),
+        )
+        for d in discrepancies:
+            log.warning("  - %s (stripped change_pct)", d["message"])
 
-    brief = call_claude_with_retry(system_prompt, user_prompt)
+    system_prompt = build_system_prompt()
+    user_prompt = build_user_prompt(reconciled_payload, issue_metadata, previous)
+
+    brief = call_claude_with_retry(system_prompt, user_prompt, previous=previous)
 
     # Ensure issue metadata is deterministic (override AI output)
     brief["issue"] = issue_metadata
 
+    # Persist exact market prices so future issues reconcile reliably even for
+    # assets not quoted in the ticker (e.g. WTI, USD/AED).
+    snapshot = extract_market_snapshot(data_payload)
+    if snapshot:
+        brief["marketSnapshot"] = snapshot
+
     # Final validation
-    errors, warnings = validate_brief(brief)
+    errors, warnings = validate_brief(brief, previous=previous)
     warnings += check_repeated_risks(brief, previous)
     if errors:
-        log.warning("Final validation errors:")
+        log.error("Final validation failed — refusing to overwrite %s:", OUTPUT_FILE)
         for e in errors:
-            log.warning("  - %s", e)
+            log.error("  - %s", e)
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        rejected_file = LOGS_DIR / f"{timestamp}_rejected_brief.json"
+        rejected_file.write_text(json.dumps(brief, indent=2, ensure_ascii=False))
+        log.error("Rejected brief saved to %s", rejected_file)
+        return brief
     if warnings:
         log.warning("Final validation warnings (non-blocking):")
         for w in warnings:
             log.warning("  - %s", w)
-    if not errors and not warnings:
+    if not warnings:
         log.info("Final validation passed")
 
     # Write output

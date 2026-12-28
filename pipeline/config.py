@@ -73,6 +73,11 @@ FRED_SERIES = {
 # ── Sparkline Configuration ───────────────────────────────────────────────────
 SPARKLINE_POINTS = 6
 
+# ── Price Reconciliation Guardrail ────────────────────────────────────────────
+# Maximum allowed discrepancy (in percentage points) between a feed/brief's
+# stated weekly % change and the % change implied by (current price vs prior issue).
+PRICE_CHANGE_TOLERANCE_PP = 1.0
+
 # ── Macro Pulse Metric Definitions ────────────────────────────────────────────
 # source: "wb_inflation", "wb_gdp_growth", "yf_EGP/USD", or "ai_generated"
 MACRO_PULSE_METRICS = [
