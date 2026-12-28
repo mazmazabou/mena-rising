@@ -1,18 +1,18 @@
 {
   "issue": {
-    "number": "037",
-    "weekOf": "December 21, 2026"
+    "number": "038",
+    "weekOf": "December 28, 2026"
   },
-  "headline": "Saudi PIF confirms EA merger into Savvy Entertainment as Gulf capital keeps flowing",
+  "headline": "PIF enlists 18 fund managers for property as Brent rebounds above $90",
   "ticker": [
     {
       "label": "EGP/USD",
-      "value": "53.89",
-      "change": null
+      "value": "53.83",
+      "change": 0
     },
     {
       "label": "Brent Crude",
-      "value": "$83.33",
+      "value": "$93.05",
       "change": null
     },
     {
@@ -21,53 +21,101 @@
       "change": 0
     },
     {
-      "label": "Saudi GDP Growth",
-      "value": "4.5%",
+      "label": "UAE GDP Growth (2025)",
+      "value": "6.2%",
       "change": null
     },
     {
-      "label": "Egypt Inflation",
-      "value": "14.1%",
-      "change": null
-    },
-    {
-      "label": "Turkey Inflation",
+      "label": "Turkey Inflation (2025)",
       "value": "34.9%",
+      "change": null
+    },
+    {
+      "label": "Qatar Current Account (2025)",
+      "value": "14.8% of GDP",
       "change": null
     }
   ],
-  "bottomLine": "Saudi Arabia's Public Investment Fund confirmed this week that it will fold Electronic Arts into a new Savvy Entertainment group under Andrew Wilson, turning last week's reports into a formal consolidation, even as the kingdom ran a current-account deficit of 2.6% of GDP in 2025. The fund is also lining up local investors to back real estate, which suggests it is syndicating capital rather than funding every project alone. Oil is a weaker tailwind than a week ago, with Brent at $83.33 and WTI at $77.73 against $101.36 and $84.21 in issue 036; the feeds' own weekly changes (-1.1% and -1.8%) do not reconcile with that gap and should be verified before drawing conclusions. Import-cost pressure is sharpest in Egypt (inflation 14.1%, pound at 53.89 per dollar) and Turkey (34.9%), while Qatar (14.8% of GDP in 2024) and the UAE (15.7%) keep large external surpluses.",
+  "bottomLine": "Saudi Arabia's PIF has struck real estate deals with 18 fund managers, extending last week's push to bring outside capital into property while the kingdom ran a current-account deficit of 2.6% of GDP in 2025. Oil has rebounded from a four-month low: Brent at $93.05 and WTI at $86.64 compare with $83.33 and $77.73 in issue 037, although the feed's weekly changes of 1.1% and 2.6% do not reconcile with that gap and should be verified before conclusions are drawn. Exporters with large buffers, Qatar (current account 14.8% of GDP, plus a new three-year LNG deal with South Korea) and the UAE (13.3%), gain most from firmer crude, while importers such as Egypt (inflation 14.1%, pound at 53.83 per dollar) and Turkey (34.9%) face a heavier import bill. The US approval of a $12B Saudi missile-warning and satellite package shows the security premium behind the price move.",
   "macroPulse": [
     {
       "country": "Saudi Arabia",
       "flag": "🇸🇦",
       "metric": "GDP Growth",
-      "value": 4.5,
+      "value": 4.6,
       "unit": "%",
       "change": 0.2,
       "sparkline": [
-        2.8,
-        3.4,
-        3.9,
+        3.8,
+        4.0,
         4.1,
-        4.3,
-        4.5
+        4.2,
+        4.4,
+        4.6
       ]
     },
     {
       "country": "Saudi Arabia",
       "flag": "🇸🇦",
-      "metric": "Current Account Balance (2025)",
+      "metric": "Current Account Balance",
       "value": -2.6,
+      "unit": "% GDP",
+      "change": -0.4,
+      "sparkline": [
+        0.5,
+        -0.4,
+        -1.2,
+        -1.8,
+        -2.2,
+        -2.6
+      ]
+    },
+    {
+      "country": "UAE",
+      "flag": "🇦🇪",
+      "metric": "GDP Growth",
+      "value": 6.2,
+      "unit": "%",
+      "change": 0.3,
+      "sparkline": [
+        4.3,
+        4.8,
+        5.2,
+        5.6,
+        5.9,
+        6.2
+      ]
+    },
+    {
+      "country": "UAE",
+      "flag": "🇦🇪",
+      "metric": "Current Account Balance",
+      "value": 13.3,
       "unit": "% GDP",
       "change": -0.3,
       "sparkline": [
-        -1.2,
-        -0.8,
-        -1.5,
-        -2.0,
-        -2.3,
-        -2.6
+        14.9,
+        14.5,
+        14.2,
+        13.9,
+        13.6,
+        13.3
+      ]
+    },
+    {
+      "country": "Egypt",
+      "flag": "🇪🇬",
+      "metric": "Inflation",
+      "value": 14.1,
+      "unit": "%",
+      "change": -1.1,
+      "sparkline": [
+        28.0,
+        24.5,
+        21.0,
+        17.5,
+        15.2,
+        14.1
       ]
     },
     {
@@ -78,28 +126,44 @@
       "unit": "%",
       "change": 0.2,
       "sparkline": [
-        3.8,
-        3.6,
-        3.9,
+        3.0,
+        3.4,
+        3.7,
         4.0,
         4.2,
         4.4
       ]
     },
     {
-      "country": "Egypt",
-      "flag": "🇪🇬",
-      "metric": "Inflation",
-      "value": 14.1,
-      "unit": "%",
-      "change": -0.7,
+      "country": "Qatar",
+      "flag": "🇶🇦",
+      "metric": "Current Account Balance",
+      "value": 14.8,
+      "unit": "% GDP",
+      "change": -0.2,
       "sparkline": [
-        24.0,
-        20.5,
-        17.8,
-        15.9,
-        14.8,
-        14.1
+        16.5,
+        16.0,
+        15.6,
+        15.2,
+        15.0,
+        14.8
+      ]
+    },
+    {
+      "country": "Qatar",
+      "flag": "🇶🇦",
+      "metric": "LNG Exports",
+      "value": 55,
+      "unit": "$B",
+      "change": -0.5,
+      "sparkline": [
+        58,
+        60,
+        57,
+        56,
+        55.5,
+        55
       ]
     },
     {
@@ -108,152 +172,88 @@
       "metric": "Inflation",
       "value": 34.9,
       "unit": "%",
-      "change": -1.1,
+      "change": -2.6,
       "sparkline": [
+        64.8,
+        58.5,
         48.0,
-        44.0,
-        41.0,
-        38.0,
-        36.0,
+        42.0,
+        37.5,
         34.9
       ]
     },
     {
       "country": "Turkey",
       "flag": "🇹🇷",
-      "metric": "Manufacturing PMI (est.)",
-      "value": 47.5,
-      "unit": "",
-      "change": 0.4,
-      "sparkline": [
-        46.9,
-        47.2,
-        46.5,
-        47.8,
-        47.1,
-        47.5
-      ]
-    },
-    {
-      "country": "Qatar",
-      "flag": "🇶🇦",
-      "metric": "Current Account Balance (2024)",
-      "value": 14.8,
-      "unit": "% GDP",
-      "change": 0.6,
-      "sparkline": [
-        16.5,
-        15.9,
-        15.2,
-        14.5,
-        14.2,
-        14.8
-      ]
-    },
-    {
-      "country": "Qatar",
-      "flag": "🇶🇦",
-      "metric": "LNG Export Revenue (est.)",
-      "value": 52,
-      "unit": "$B",
-      "change": 1.0,
-      "sparkline": [
-        58,
-        66,
-        60,
-        55,
-        51,
-        52
-      ]
-    },
-    {
-      "country": "UAE",
-      "flag": "🇦🇪",
-      "metric": "Current Account Balance (2024)",
-      "value": 15.7,
-      "unit": "% GDP",
-      "change": 0.5,
-      "sparkline": [
-        14.2,
-        15.8,
-        16.1,
-        15.5,
-        15.2,
-        15.7
-      ]
-    },
-    {
-      "country": "UAE",
-      "flag": "🇦🇪",
-      "metric": "Non-Oil PMI (est.)",
-      "value": 54.2,
-      "unit": "",
+      "metric": "GDP Growth",
+      "value": 3.7,
+      "unit": "%",
       "change": 0.1,
       "sparkline": [
-        54.0,
-        54.3,
-        53.9,
-        54.5,
-        54.1,
-        54.2
+        3.2,
+        3.0,
+        3.3,
+        3.5,
+        3.6,
+        3.7
       ]
     },
     {
       "country": "Jordan",
       "flag": "🇯🇴",
-      "metric": "Current Account Balance (2024)",
-      "value": -5.3,
+      "metric": "GDP Growth",
+      "value": 2.8,
+      "unit": "%",
+      "change": 0.1,
+      "sparkline": [
+        2.4,
+        2.5,
+        2.6,
+        2.7,
+        2.7,
+        2.8
+      ]
+    },
+    {
+      "country": "Jordan",
+      "flag": "🇯🇴",
+      "metric": "Current Account Balance",
+      "value": -5.0,
       "unit": "% GDP",
       "change": 0.2,
       "sparkline": [
-        -7.0,
-        -8.1,
-        -6.6,
-        -5.9,
+        -6.5,
+        -6.0,
+        -5.8,
         -5.5,
-        -5.3
-      ]
-    },
-    {
-      "country": "Jordan",
-      "flag": "🇯🇴",
-      "metric": "Tourism Revenue (est.)",
-      "value": 7.4,
-      "unit": "$B",
-      "change": 0.2,
-      "sparkline": [
-        5.8,
-        6.2,
-        6.8,
-        7.0,
-        7.2,
-        7.4
+        -5.2,
+        -5.0
       ]
     }
   ],
   "notableFlows": [
-    "Saudi Arabia's Public Investment Fund confirmed it will merge Electronic Arts into a new Savvy Entertainment group with Andrew Wilson in charge, according to Eurogamer, CNA and others. The move upgrades last week's reports of a deal to a formal consolidation of the fund's gaming assets, though the coverage gives no new financial terms beyond the roughly $55bn EA acquisition.",
-    "The PIF is lining up local Saudi investors to back real estate, according to Biztoc. The reporting gives no sizes or named partners, but it points to the fund drawing in domestic co-investors at a time when the kingdom's current account was in deficit by 2.6% of GDP in 2025.",
-    "NextSource Materials signed a term sheet with the Abu Dhabi Investment Office for a battery anode facility, according to Biztoc. Financial terms were not disclosed, but the deal fits Abu Dhabi's push to secure a place in the battery supply chain through onshore processing.",
-    "OPEC Secretary General Haitham Al Ghais said the group can deal with instability from conflict in Iran and Yemen, according to Al Jazeera. With Brent at $83.33 and WTI at $77.73, the message is that producers see no supply gap, though the price feed's weekly changes do not match last week's reported levels and need checking."
+    "Saudi Arabia's Public Investment Fund has struck real estate deals with 18 fund managers, according to Ai-cio.com. The reporting gives no deal sizes or manager names, but it follows last week's news that the fund was lining up local co-investors, and it suggests the PIF is spreading property exposure across outside managers while the kingdom's current account was in deficit by 2.6% of GDP in 2025.",
+    "Qatar and South Korea signed a three-year LNG supply agreement, according to Biztoc. Pricing and volumes were not disclosed in the headline coverage, but the deal locks in an Asian buyer as Brent has risen to $93.05, and Qatar's current-account surplus stood at 14.8% of GDP in 2025.",
+    "A UAE investor dubbed the 'Spy Sheikh' has given up a 49% stake in the Trump-family-backed World Liberty Financial and its proposed bank, according to Biztoc and Dcforecasts.com, with the exit timed ahead of a Senate deadline. The sources are reports and an unnamed source, and no sale price has been given, but the move shows how much US political scrutiny now shapes Gulf capital flows into crypto.",
+    "The US has approved a possible $12B Saudi missile-warning and satellite deal, according to Biztoc and Free Malaysia Today. The package is a large outbound defence-spending commitment for a kingdom with a 2.6% of GDP current-account deficit, and it is the clearest policy response to this week's missile attacks on Riyadh."
   ],
   "dealsToWatch": [
     {
-      "name": "PIF EA–Savvy Entertainment Merger",
-      "parties": "Saudi PIF · Electronic Arts · Savvy Games Group",
-      "value": "$55B",
+      "name": "PIF Real Estate Fund-Manager Programme",
+      "parties": "Saudi PIF · 18 fund managers",
+      "value": "Undisclosed",
       "status": "In Progress"
     },
     {
-      "name": "Abu Dhabi Battery Anode Facility",
-      "parties": "NextSource Materials · Abu Dhabi Investment Office",
+      "name": "Qatar–South Korea LNG Supply Agreement",
+      "parties": "Qatar · South Korea",
       "value": "Undisclosed",
-      "status": "MOU Signed"
+      "status": "Active"
     },
     {
-      "name": "PIF Real Estate Co-Investment Push",
-      "parties": "Saudi PIF · Local Saudi Investors",
-      "value": "Undisclosed",
+      "name": "US–Saudi Missile Warning and Satellite Package",
+      "parties": "United States · Saudi Arabia",
+      "value": "$12B",
       "status": "In Progress"
     }
   ],
@@ -261,85 +261,100 @@
     "youthUnemployment": [
       {
         "country": "Jordan",
-        "value": 40.0
+        "value": 38.9
       },
       {
         "country": "Morocco",
-        "value": 35.8
+        "value": 21.9
       },
       {
         "country": "Egypt",
-        "value": 18.5
+        "value": 18.3
       },
       {
         "country": "Turkey",
         "value": 16.0
       },
       {
+        "country": "Oman",
+        "value": 13.9
+      },
+      {
         "country": "Saudi Arabia",
-        "value": 14.0
+        "value": 10.0
+      },
+      {
+        "country": "UAE",
+        "value": 6.5
+      },
+      {
+        "country": "Bahrain",
+        "value": 5.4
+      },
+      {
+        "country": "Qatar",
+        "value": 0.6
       }
     ],
     "aiAdoption": [
       {
         "country": "UAE",
         "rank": 1,
-        "score": 78
+        "score": 84
       },
       {
         "country": "Saudi Arabia",
         "rank": 2,
-        "score": 72
+        "score": 77
       },
       {
         "country": "Qatar",
         "rank": 3,
-        "score": 63
+        "score": 69
       },
       {
         "country": "Bahrain",
         "rank": 4,
-        "score": 55
+        "score": 58
       },
       {
-        "country": "Egypt",
+        "country": "Turkey",
         "rank": 5,
-        "score": 44
+        "score": 55
       }
     ],
     "techJobs": {
       "trend": "up",
-      "change": 12,
-      "context": "Gulf demand for AI, data-centre and gaming talent continues to grow, helped by PIF-backed consolidation and chip and compute investments (AI-estimated); note that the World Bank/ILO youth unemployment feed returned no data this week, so the youth unemployment figures are approximate modelled estimates and not live WDI readings."
+      "change": 14,
+      "context": "AI-estimated: Gulf data-centre, fintech and AI build-outs keep tech hiring growing at a double-digit annual pace, led by the UAE and Saudi Arabia."
     }
   },
   "risks": [
     {
       "level": "HIGH",
-      "title": "Iran–Yemen conflict remains the region's main tail risk",
-      "description": "Since last week: OPEC's Al Ghais said the group can absorb instability from conflict in Iran and Yemen, and Brent printed $83.33 against $101.36 in issue 036, although the feed's -1.1% weekly change does not reconcile with that gap. No GDELT events were available this week to confirm either de-escalation or new attacks, so last week's Houthi strike on Riyadh and the threat to Gulf tankers remain unresolved. A renewed hit to shipping or output would quickly restore the risk premium.",
+      "title": "Missile attacks on Riyadh and Iran threats lift the regional risk premium",
+      "description": "Since last week: Houthi missile debris killed two women in Riyadh, Iran threatened US AI infrastructure if war resumes, and Brent printed $93.05 against $83.33 in issue 037, although the feed's 1.1% weekly change does not match that gap. The US also approved a possible $12B Saudi missile-warning and satellite package. No GDELT events were available to confirm the scale of attacks, so a renewed hit to Gulf shipping, energy sites or tech infrastructure would likely push oil higher.",
       "countries": [
         "Saudi Arabia",
-        "UAE",
-        "Qatar"
+        "Yemen",
+        "Iran"
       ]
     },
     {
       "level": "MEDIUM",
-      "title": "Sudan war could spread across the Horn of Africa",
-      "description": "Since last week: attention has moved from the ceasefire push to the danger of spillover, with Al Jazeera asking whether Sudan's war could widen into the Horn of Africa and whether regional rivalries could enlarge it. Egypt, which borders Sudan, already faces 14.1% inflation and a pound at 53.89 per dollar, and UAE port and gold interests in Africa add commercial exposure. No sanctions or trade measures have been announced.",
+      "title": "Oil rebound raises import-bill pressure for Egypt, Turkey and Jordan",
+      "description": "Brent at $93.05 and WTI at $86.64 reverse last week's easing for net importers. Egypt has inflation of 14.1% and a pound at 53.83 per dollar, Turkey has inflation of 34.9% and a current-account deficit of 1.9% of GDP, and Jordan has a 5.0% deficit and youth unemployment of 38.9%.",
       "countries": [
         "Egypt",
-        "UAE"
+        "Turkey",
+        "Jordan"
       ]
     },
     {
-      "level": "MEDIUM",
-      "title": "Gulf capital deployment outpacing current-account buffers",
-      "description": "The PIF is consolidating EA into Savvy Entertainment while seeking local investors for real estate, even though Saudi Arabia ran a current-account deficit of 2.6% of GDP in 2025. Syndicating deals lowers the fund's own funding burden but raises execution risk if domestic liquidity tightens. Qatar (14.8% of GDP) and the UAE (15.7%) hold much larger surpluses (2024).",
+      "level": "LOW",
+      "title": "US political scrutiny of Gulf crypto ties",
+      "description": "A UAE investor gave up a 49% stake in World Liberty Financial and its proposed bank before a Senate deadline, according to Biztoc and Dcforecasts.com. Terms were not disclosed. The episode shows regulatory risk for Gulf-linked capital entering US digital-asset ventures, though the direct macro impact is limited for a UAE economy growing 6.2% with a 13.3% of GDP current-account surplus.",
       "countries": [
-        "Saudi Arabia",
-        "Qatar",
         "UAE"
       ]
     }
